@@ -6367,25 +6367,6 @@ lemma cutAt_eq {F : Runner} {K T Z : ℕ} {V : List W} (h : F K T Z V = false) :
       subst v
       exact h.symm
   · rfl
-noncomputable def topCached (p q : Runner) (l m g K H ph k t z : ℕ) (v : List W) : Bool :=
-  Bool.rec (motive := fun _ => Bool) (tst (pos t) l (Nat.sub (Nat.succ k) t) v (fun y =>
-    Bool.rec (motive := fun _ => Bool) (Bool.rec (motive := fun _ => Bool) false (mv p l m g k t z v y) (Nat.beq ph 1)) true
-      (node (q (Nat.sub k 1) t) (pos t) l m g (Nat.sub (Nat.sub k t) y) v.length z v (fun h xs => pairsC H h (fs xs))))) true (Nat.ble v.length 1)
-noncomputable def startCached (p0 q0 : Runner) (l m g B K t p H ph : ℕ) (v : List W) : Bool :=
-  Bool.rec (motive := fun _ => Bool) false (Bool.rec (motive := fun _ => Bool) false
-    (child (fun z r => topCached p0 q0 l m g K H ph K t z r) g (fun h => h v) (Nat.sub B (sumc v)))
-    (Nat.ble v.length (Nat.sub (Nat.succ K) t))) (hasP p v)
-noncomputable def rootCached (p0 q0 : Runner) (E Q : List (ℕ × ℕ)) (Z K t H ph : ℕ) : Bool :=
-  (fun l => (fun m => (fun P => (fun g => (fun B => (fun p =>
-    frc (avl P m (rawL E)) (fun v => st l fun l => st m fun m => st g fun g => st B fun B => st p fun p =>
-      anySub (pos t) l v 0 (fun r => startCached p0 q0 l m g B K t p H ph r)))
-    (pwr E Z)) (pL (Q.map fun e => 16 + (K - e.2)))) (pL (Q.map fun _ => 16))) (PZ Q)) (mz Z)) (lz Z)
-lemma rootCached_self (E Q : List (ℕ × ℕ)) (Z K t H ph : ℕ) :
-    rootCached (look (lz Z) (mz Z) (pL (Q.map fun _ => 16)) K)
-      (look1 (lz Z) (mz Z) (pL (Q.map fun _ => 16)) K K) E Q Z K t H ph =
-      chk E Q Z K t H ph := by
-  unfold rootCached chk
-  simp only [frc_eq, st_eq] <;> rfl
 namespace BinarySearch
 noncomputable def topCached (p q : Runner) (l m g K H ph k t z : ℕ) (v : List W) : Bool :=
   Bool.rec (motive := fun _ => Bool) (tst (pos t) l (Nat.sub (Nat.succ k) t) v (fun y =>
@@ -6491,35 +6472,6 @@ def cwire79 : W := ⟨csig1, (0x210840108000000000840000001080000042000021000010
 def cwire80 : W := ⟨csig17, (0x1080000802000400004000000008001000200000100401004000040100400), (0x10000000000000010000000000000000000000000000000000000000), (0x1080010802000400004010000008001000200000100401004000040100400), (0x0)⟩
 def cwire81 : W := ⟨csig4, (0x108000000000042000420000000040000001000000040000400004200040100000), (0x200000000000000200000000000000000000000000000000000000000), (0x108000000200042000420000200040000001000000040000400004200040100000), (0x0)⟩
 def cwire82 : W := ⟨csig5, (0x108001080000840000020004000040008000000200040100001000200000000400), (0x0), (0x108001080000840000020004000040008000000200040100001000200000000400), (0x0)⟩
-
-def floorPiece0 : List (ℕ × ℕ × ℕ) := [(1,0x1fffffff,1), (3,0x1fffffff,1), (4,0x1fffffff,1), (5,0x1fffffff,1), (6,0x1fffffff,1), (7,0x1fffffff,1), (8,0x1fffffff,1), (9,0x1fffffff,1), (10,0x1fffffff,1), (11,0x1fffffff,1), (12,0x1fffffff,1)]
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma floorPiece0Ok : floorPiece0.all (okS cut3 0 12) = true := by decide +kernel
-def floorPiece1 : List (ℕ × ℕ × ℕ) := [(0,0x946f6fa,0)]
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma floorPiece1Ok : floorPiece1.all (okS cut3 0 12) = true := by decide +kernel
-def floorPiece2 : List (ℕ × ℕ × ℕ) := [(0,0x4000804,0)]
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma floorPiece2Ok : floorPiece2.all (okS cut3 0 12) = true := by decide +kernel
-def floorPiece3 : List (ℕ × ℕ × ℕ) := [(0,0x910100,0)]
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma floorPiece3Ok : floorPiece3.all (okS cut3 0 12) = true := by decide +kernel
-def floorPiece4 : List (ℕ × ℕ × ℕ) := [(0,0x12280001,1)]
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma floorPiece4Ok : floorPiece4.all (okS cut3 0 12) = true := by decide +kernel
-def floorPiece5 : List (ℕ × ℕ × ℕ) := [(2,0x1fffffff,1)]
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma floorPiece5Ok : floorPiece5.all (okS cut3 0 12) = true := by decide +kernel
-def floorPieces := floorPiece0 ++ (floorPiece1 ++ (floorPiece2 ++ (floorPiece3 ++ (floorPiece4 ++ (floorPiece5)))))
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma iroot : Imp [] 0 13 := imp_run floorPieces bounds3 (by decide +kernel) (appS floorPiece0Ok (appS floorPiece1Ok (appS floorPiece2Ok (appS floorPiece3Ok (appS floorPiece4Ok (floorPiece5Ok))))))
 lemma sg1cut0 : ∀ e ∈ cut0, HasGrade 1 (gradedRow 1 e) := by simp [cut0]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -6882,8 +6834,8 @@ lemma checked1 : ∀ p ∈ gm1, BinarySearch.chk [] table1 0 13 1 p.1 p.2 = fals
   · subst h; exact gcheck1p5
   · subst h; exact gcheck1p6
   · subst h; exact gcheck1p7
-lemma invalid1 {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (mz 0) (tz 0) 13 1 S) : False := by
-  exact BinarySearch.rejectMinimum (Q := table1) (Z := 0) (L := 14) (by decide +kernel) (by decide) (by decide) theGrades1 sw hl iroot gm1 gm1covers checked1
+lemma invalid1 {k : ℕ} {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (mz 0) (tz 0) k 1 S) (hk : k < 14) (lower : ∀ q < k, ¬ Sol Z0 (mz 0) (tz 0) q (C (mz 0) (WZ [] 0))) : False := by
+  exact BinarySearch.rejectMinimum (Q := table1) (Z := 0) (L := 14) (by decide +kernel) (by decide) hk theGrades1 sw hl lower gm1 gm1covers checked1
 lemma sg2cut0 : ∀ e ∈ cut0, HasGrade 2 (gradedRow 2 e) := by simp [cut0]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -7109,8 +7061,8 @@ lemma checked2 : ∀ p ∈ gm2, BinarySearch.chk [] table2 0 13 2 p.1 p.2 = fals
   · subst h; exact gcheck2p1
   · subst h; exact gcheck2p2
   · subst h; exact gcheck2p3
-lemma invalid2 {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (mz 0) (tz 0) 13 2 S) : False := by
-  exact BinarySearch.rejectMinimum (Q := table2) (Z := 0) (L := 14) (by decide +kernel) (by decide) (by decide) theGrades2 sw hl iroot gm2 gm2covers checked2
+lemma invalid2 {k : ℕ} {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (mz 0) (tz 0) k 2 S) (hk : k < 14) (lower : ∀ q < k, ¬ Sol Z0 (mz 0) (tz 0) q (C (mz 0) (WZ [] 0))) : False := by
+  exact BinarySearch.rejectMinimum (Q := table2) (Z := 0) (L := 14) (by decide +kernel) (by decide) hk theGrades2 sw hl lower gm2 gm2covers checked2
 lemma sg3cut0 : ∀ e ∈ cut0, HasGrade 3 (gradedRow 3 e) := by simp [cut0]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -7335,8 +7287,8 @@ lemma checked3 : ∀ p ∈ gm3, BinarySearch.chk [] table3 0 13 3 p.1 p.2 = fals
   rcases hp with h | h
   · subst h; exact gcheck3p0
   · subst h; exact gcheck3p1
-lemma invalid3 {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (mz 0) (tz 0) 13 3 S) : False := by
-  exact BinarySearch.rejectMinimum (Q := table3) (Z := 0) (L := 14) (by decide +kernel) (by decide) (by decide) theGrades3 sw hl iroot gm3 gm3covers checked3
+lemma invalid3 {k : ℕ} {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (mz 0) (tz 0) k 3 S) (hk : k < 14) (lower : ∀ q < k, ¬ Sol Z0 (mz 0) (tz 0) q (C (mz 0) (WZ [] 0))) : False := by
+  exact BinarySearch.rejectMinimum (Q := table3) (Z := 0) (L := 14) (by decide +kernel) (by decide) hk theGrades3 sw hl lower gm3 gm3covers checked3
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -7349,8 +7301,8 @@ lemma checked4 : ∀ p ∈ gm4, chk [] (pr cut3 0) 0 13 4 p.1 p.2 = false := by
   intro p hp
   simp only [gm4, List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at hp
   subst hp; exact gcheck4p0
-lemma invalid4 {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (mz 0) (tz 0) 13 4 S) : False := by
-  exact imp_of_live (Q := (pr cut3 0)) (Z := 0) (E := []) (L := 14) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => bounds3 e (List.mem_of_mem_filter he)) (by decide) (fun x hx => Or.inl (sw hx)) hl iroot (Or.inr ⟨gm4, gm4covers, checked4⟩)
+lemma invalid4 {k : ℕ} {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (mz 0) (tz 0) k 4 S) (hk : k < 14) (lower : ∀ q < k, ¬ Sol Z0 (mz 0) (tz 0) q (C (mz 0) (WZ [] 0))) : False := by
+  exact imp_of_live (Q := (pr cut3 0)) (Z := 0) (E := []) (L := 14) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => bounds3 e (List.mem_of_mem_filter he)) hk (fun x hx => Or.inl (sw hx)) hl lower (Or.inr ⟨gm4, gm4covers, checked4⟩)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -7363,8 +7315,8 @@ lemma checked5 : ∀ p ∈ gm5, chk [] (pr cut3 0) 0 13 5 p.1 p.2 = false := by
   intro p hp
   simp only [gm5, List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at hp
   subst hp; exact gcheck5p0
-lemma invalid5 {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (mz 0) (tz 0) 13 5 S) : False := by
-  exact imp_of_live (Q := (pr cut3 0)) (Z := 0) (E := []) (L := 14) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => bounds3 e (List.mem_of_mem_filter he)) (by decide) (fun x hx => Or.inl (sw hx)) hl iroot (Or.inr ⟨gm5, gm5covers, checked5⟩)
+lemma invalid5 {k : ℕ} {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (mz 0) (tz 0) k 5 S) (hk : k < 14) (lower : ∀ q < k, ¬ Sol Z0 (mz 0) (tz 0) q (C (mz 0) (WZ [] 0))) : False := by
+  exact imp_of_live (Q := (pr cut3 0)) (Z := 0) (E := []) (L := 14) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => bounds3 e (List.mem_of_mem_filter he)) hk (fun x hx => Or.inl (sw hx)) hl lower (Or.inr ⟨gm5, gm5covers, checked5⟩)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -7377,8 +7329,8 @@ lemma checked6 : ∀ p ∈ gm6, chk [] (pr cut3 0) 0 13 6 p.1 p.2 = false := by
   intro p hp
   simp only [gm6, List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at hp
   subst hp; exact gcheck6p0
-lemma invalid6 {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (mz 0) (tz 0) 13 6 S) : False := by
-  exact imp_of_live (Q := (pr cut3 0)) (Z := 0) (E := []) (L := 14) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => bounds3 e (List.mem_of_mem_filter he)) (by decide) (fun x hx => Or.inl (sw hx)) hl iroot (Or.inr ⟨gm6, gm6covers, checked6⟩)
+lemma invalid6 {k : ℕ} {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (mz 0) (tz 0) k 6 S) (hk : k < 14) (lower : ∀ q < k, ¬ Sol Z0 (mz 0) (tz 0) q (C (mz 0) (WZ [] 0))) : False := by
+  exact imp_of_live (Q := (pr cut3 0)) (Z := 0) (E := []) (L := 14) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => bounds3 e (List.mem_of_mem_filter he)) hk (fun x hx => Or.inl (sw hx)) hl lower (Or.inr ⟨gm6, gm6covers, checked6⟩)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -7391,8 +7343,8 @@ lemma checked7 : ∀ p ∈ gm7, chk [] (pr cut3 0) 0 13 7 p.1 p.2 = false := by
   intro p hp
   simp only [gm7, List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at hp
   subst hp; exact gcheck7p0
-lemma invalid7 {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (mz 0) (tz 0) 13 7 S) : False := by
-  exact imp_of_live (Q := (pr cut3 0)) (Z := 0) (E := []) (L := 14) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => bounds3 e (List.mem_of_mem_filter he)) (by decide) (fun x hx => Or.inl (sw hx)) hl iroot (Or.inr ⟨gm7, gm7covers, checked7⟩)
+lemma invalid7 {k : ℕ} {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (mz 0) (tz 0) k 7 S) (hk : k < 14) (lower : ∀ q < k, ¬ Sol Z0 (mz 0) (tz 0) q (C (mz 0) (WZ [] 0))) : False := by
+  exact imp_of_live (Q := (pr cut3 0)) (Z := 0) (E := []) (L := 14) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => bounds3 e (List.mem_of_mem_filter he)) hk (fun x hx => Or.inl (sw hx)) hl lower (Or.inr ⟨gm7, gm7covers, checked7⟩)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -7405,8 +7357,8 @@ lemma checked8 : ∀ p ∈ gm8, chk [] (pr cut3 0) 0 13 8 p.1 p.2 = false := by
   intro p hp
   simp only [gm8, List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at hp
   subst hp; exact gcheck8p0
-lemma invalid8 {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (mz 0) (tz 0) 13 8 S) : False := by
-  exact imp_of_live (Q := (pr cut3 0)) (Z := 0) (E := []) (L := 14) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => bounds3 e (List.mem_of_mem_filter he)) (by decide) (fun x hx => Or.inl (sw hx)) hl iroot (Or.inr ⟨gm8, gm8covers, checked8⟩)
+lemma invalid8 {k : ℕ} {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (mz 0) (tz 0) k 8 S) (hk : k < 14) (lower : ∀ q < k, ¬ Sol Z0 (mz 0) (tz 0) q (C (mz 0) (WZ [] 0))) : False := by
+  exact imp_of_live (Q := (pr cut3 0)) (Z := 0) (E := []) (L := 14) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => bounds3 e (List.mem_of_mem_filter he)) hk (fun x hx => Or.inl (sw hx)) hl lower (Or.inr ⟨gm8, gm8covers, checked8⟩)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -7419,8 +7371,8 @@ lemma checked9 : ∀ p ∈ gm9, chk [] (pr cut3 0) 0 13 9 p.1 p.2 = false := by
   intro p hp
   simp only [gm9, List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at hp
   subst hp; exact gcheck9p0
-lemma invalid9 {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (mz 0) (tz 0) 13 9 S) : False := by
-  exact imp_of_live (Q := (pr cut3 0)) (Z := 0) (E := []) (L := 14) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => bounds3 e (List.mem_of_mem_filter he)) (by decide) (fun x hx => Or.inl (sw hx)) hl iroot (Or.inr ⟨gm9, gm9covers, checked9⟩)
+lemma invalid9 {k : ℕ} {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (mz 0) (tz 0) k 9 S) (hk : k < 14) (lower : ∀ q < k, ¬ Sol Z0 (mz 0) (tz 0) q (C (mz 0) (WZ [] 0))) : False := by
+  exact imp_of_live (Q := (pr cut3 0)) (Z := 0) (E := []) (L := 14) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => bounds3 e (List.mem_of_mem_filter he)) hk (fun x hx => Or.inl (sw hx)) hl lower (Or.inr ⟨gm9, gm9covers, checked9⟩)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -7433,8 +7385,8 @@ lemma checked10 : ∀ p ∈ gm10, chk [] (pr cut3 0) 0 13 10 p.1 p.2 = false := 
   intro p hp
   simp only [gm10, List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at hp
   subst hp; exact gcheck10p0
-lemma invalid10 {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (mz 0) (tz 0) 13 10 S) : False := by
-  exact imp_of_live (Q := (pr cut3 0)) (Z := 0) (E := []) (L := 14) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => bounds3 e (List.mem_of_mem_filter he)) (by decide) (fun x hx => Or.inl (sw hx)) hl iroot (Or.inr ⟨gm10, gm10covers, checked10⟩)
+lemma invalid10 {k : ℕ} {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (mz 0) (tz 0) k 10 S) (hk : k < 14) (lower : ∀ q < k, ¬ Sol Z0 (mz 0) (tz 0) q (C (mz 0) (WZ [] 0))) : False := by
+  exact imp_of_live (Q := (pr cut3 0)) (Z := 0) (E := []) (L := 14) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => bounds3 e (List.mem_of_mem_filter he)) hk (fun x hx => Or.inl (sw hx)) hl lower (Or.inr ⟨gm10, gm10covers, checked10⟩)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -7447,8 +7399,8 @@ lemma checked11 : ∀ p ∈ gm11, chk [] (pr cut3 0) 0 13 11 p.1 p.2 = false := 
   intro p hp
   simp only [gm11, List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at hp
   subst hp; exact gcheck11p0
-lemma invalid11 {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (mz 0) (tz 0) 13 11 S) : False := by
-  exact imp_of_live (Q := (pr cut3 0)) (Z := 0) (E := []) (L := 14) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => bounds3 e (List.mem_of_mem_filter he)) (by decide) (fun x hx => Or.inl (sw hx)) hl iroot (Or.inr ⟨gm11, gm11covers, checked11⟩)
+lemma invalid11 {k : ℕ} {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (mz 0) (tz 0) k 11 S) (hk : k < 14) (lower : ∀ q < k, ¬ Sol Z0 (mz 0) (tz 0) q (C (mz 0) (WZ [] 0))) : False := by
+  exact imp_of_live (Q := (pr cut3 0)) (Z := 0) (E := []) (L := 14) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => bounds3 e (List.mem_of_mem_filter he)) hk (fun x hx => Or.inl (sw hx)) hl lower (Or.inr ⟨gm11, gm11covers, checked11⟩)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -7461,8 +7413,8 @@ lemma checked12 : ∀ p ∈ gm12, chk [] (pr cut3 0) 0 13 12 p.1 p.2 = false := 
   intro p hp
   simp only [gm12, List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at hp
   subst hp; exact gcheck12p0
-lemma invalid12 {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (mz 0) (tz 0) 13 12 S) : False := by
-  exact imp_of_live (Q := (pr cut3 0)) (Z := 0) (E := []) (L := 14) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => bounds3 e (List.mem_of_mem_filter he)) (by decide) (fun x hx => Or.inl (sw hx)) hl iroot (Or.inr ⟨gm12, gm12covers, checked12⟩)
+lemma invalid12 {k : ℕ} {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (mz 0) (tz 0) k 12 S) (hk : k < 14) (lower : ∀ q < k, ¬ Sol Z0 (mz 0) (tz 0) q (C (mz 0) (WZ [] 0))) : False := by
+  exact imp_of_live (Q := (pr cut3 0)) (Z := 0) (E := []) (L := 14) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => bounds3 e (List.mem_of_mem_filter he)) hk (fun x hx => Or.inl (sw hx)) hl lower (Or.inr ⟨gm12, gm12covers, checked12⟩)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -7475,46 +7427,27 @@ lemma checked13 : ∀ p ∈ gm13, chk [] (pr cut3 0) 0 13 13 p.1 p.2 = false := 
   intro p hp
   simp only [gm13, List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at hp
   subst hp; exact gcheck13p0
-lemma invalid13 {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (mz 0) (tz 0) 13 13 S) : False := by
-  exact imp_of_live (Q := (pr cut3 0)) (Z := 0) (E := []) (L := 14) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => bounds3 e (List.mem_of_mem_filter he)) (by decide) (fun x hx => Or.inl (sw hx)) hl iroot (Or.inr ⟨gm13, gm13covers, checked13⟩)
-lemma iroot_pos {t : ℕ} {S : Finset ℕ} (ht1 : 1 ≤ t) (hS : (S : Set ℕ) ⊆ C (mz 0) (WZ [] 0))
-    (hl : Live Z0 (mz 0) (tz 0) 13 t S) : False := by
-  have hm : Min Z0 (mz 0) (tz 0) 13 t S := ⟨hl, (NoShort.of_sol fun q hq => iroot q hq).mono (by rintro x (hx | hx); exact hS hx; exact Or.inr hx)⟩
-  have top : t ≤ 13 := hm.size.2
-  have hbd : ∀ x ∈ S, x &&& mz 0 = x := by
-    intro x hx
-    rcases hS hx with ⟨w,_,rfl⟩ | hc
-    · rw [Nat.and_assoc,Nat.and_self]
-    · rcases hc with eq | eq
-      · change x = 0 at eq
-        rw [eq, Nat.zero_and]
-      · change x = mz 0 at eq
-        rw [eq, Nat.and_self]
-  have hT : tz 0 &&& mz 0 = tz 0 := by simp only [tz,nl,Nat.and_assoc,Nat.and_self]
-  obtain ⟨ha,hb⟩ := hm.proper hT (by decide +kernel) (by decide +kernel) hbd
-  have sw : (S : Set ℕ) ⊆ WZ [] 0 := by
-    intro x hx
-    rcases hS hx with h | hc
-    · exact h
-    · rcases hc with eq | eq
-      · change x = 0 at eq
-        exact (ha (eq ▸ hx)).elim
-      · change x = mz 0 at eq
-        exact (hb (eq ▸ hx)).elim
+lemma invalid13 {k : ℕ} {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (mz 0) (tz 0) k 13 S) (hk : k < 14) (lower : ∀ q < k, ¬ Sol Z0 (mz 0) (tz 0) q (C (mz 0) (WZ [] 0))) : False := by
+  exact imp_of_live (Q := (pr cut3 0)) (Z := 0) (E := []) (L := 14) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => bounds3 e (List.mem_of_mem_filter he)) hk (fun x hx => Or.inl (sw hx)) hl lower (Or.inr ⟨gm13, gm13covers, checked13⟩)
+lemma rejectLive {k t : ℕ} {S : Finset ℕ} (ht : 1 ≤ t) (hk : k < 14)
+    (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (mz 0) (tz 0) k t S)
+    (lower : ∀ q < k, ¬ Sol Z0 (mz 0) (tz 0) q (C (mz 0) (WZ [] 0))) : False := by
+  have hm : Min Z0 (mz 0) (tz 0) k t S := ⟨hl, (NoShort.of_sol lower).mono (C_mono sw)⟩
+  have top : t ≤ 13 := hm.size.2.trans (by omega)
   interval_cases t
-  · exact invalid1 sw hl
-  · exact invalid2 sw hl
-  · exact invalid3 sw hl
-  · exact invalid4 sw hl
-  · exact invalid5 sw hl
-  · exact invalid6 sw hl
-  · exact invalid7 sw hl
-  · exact invalid8 sw hl
-  · exact invalid9 sw hl
-  · exact invalid10 sw hl
-  · exact invalid11 sw hl
-  · exact invalid12 sw hl
-  · exact invalid13 sw hl
+  · exact invalid1 sw hl hk lower
+  · exact invalid2 sw hl hk lower
+  · exact invalid3 sw hl hk lower
+  · exact invalid4 sw hl hk lower
+  · exact invalid5 sw hl hk lower
+  · exact invalid6 sw hl hk lower
+  · exact invalid7 sw hl hk lower
+  · exact invalid8 sw hl hk lower
+  · exact invalid9 sw hl hk lower
+  · exact invalid10 sw hl hk lower
+  · exact invalid11 sw hl hk lower
+  · exact invalid12 sw hl hk lower
+  · exact invalid13 sw hl hk lower
 open PEqualNP.CircuitLowerBounds PEqualNP.MetaComplexity
 section circuit
 variable (m : ℕ)
@@ -7691,100 +7624,73 @@ theorem bridge (D : PEqualNP.CircuitLowerBounds.Circuit) (hD : PEqualNP.MetaComp
     hinit_mem (Or.inr (Set.mem_insert _ _)) (Or.inr (Set.mem_insert_of_mem _ rfl))
     hD ⟨out, hout⟩
 
-theorem fanInTwo_of {gates : List Gate} {o : ℕ}
-    (h : ∀ g ∈ gates, (g.op = GateOp.and ∨ g.op = GateOp.or ∨ g.op = GateOp.not) ∧ g.inputs.length ≤ 2) :
-    FanInTwo ⟨gates, o⟩ := by
-  intro g hg; obtain ⟨ho, hl⟩ := h g hg
-  exact ⟨by simpa only [Set.mem_insert_iff, Set.mem_singleton_iff] using ho, hl⟩
+lemma indexOfMem {w : List ℕ} {a : ℕ} (ha : a ∈ w) : ∃ i, w.getD i 0 = a := by
+  obtain ⟨i, hi, he⟩ := List.mem_iff_getElem.mp ha
+  exact ⟨i, by rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hi]; exact he⟩
 
-lemma ex_sol_not {T : ℕ} (m : ℕ) (gs : List Gate) : ∀ (w : List ℕ) (S : Set ℕ),
-    (∀ x ∈ w, x ∈ S) → 0 ∈ S → m ∈ S →
-    (∀ g ∈ gs, g.op ∈ ({GateOp.and, GateOp.or, GateOp.not} : Set GateOp) ∧ g.inputs.length ≤ 2) →
-    (∃ g ∈ gs, g.op = GateOp.not) →
-    (∃ i, (ex m gs w).getD i 0 = T) →
-    Sol Z0 m T (gs.length - 1) S ∨ ∃ t, 1 ≤ t ∧ ∃ S0 : Finset ℕ, (S0 : Set ℕ) ⊆ S ∧ Live Z0 m T gs.length t S0 := by
-  induction gs with
-  | nil => intro _ _ _ _ _ _ hnot; simp at hnot
-  | cons g gs ih =>
-    intro w S hw h0 hm hg hnot hT
-    have hgs := fun x hx => hg x (List.mem_cons_of_mem _ hx)
-    have rd := fun i => getD_mem hw h0 i
-    have hwm_stay : gv m w g ∈ S → ∀ x ∈ w ++ [gv m w g], x ∈ S := fun h x hx => by
-      simp only [List.mem_append, List.mem_singleton] at hx; rcases hx with hx | rfl; exact hw x hx; exact h
-    have hwm_ins : ∀ x ∈ w ++ [gv m w g], x ∈ insert (gv m w g) S := fun x hx => by
-      simp only [List.mem_append, List.mem_singleton] at hx; rcases hx with hx | rfl; exact Or.inr (hw x hx); exact Or.inl rfl
-    obtain ⟨hop, hlen⟩ := hg g List.mem_cons_self
-    obtain ⟨o, l⟩ := g
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hop
-    rcases hop with rfl | rfl | rfl
-    · have hnot' : ∃ g' ∈ gs, g'.op = GateOp.not := by
-        rcases hnot with ⟨g', hg', ho⟩; simp only [List.mem_cons] at hg'; rcases hg' with rfl | hg'; simp at ho; exact ⟨g', hg', ho⟩
-      match l with
-      | [] => exact Or.inl (ex_sol m gs (w ++ [gv m w ⟨.and, []⟩]) S (hwm_stay hm) h0 hm hgs hT)
-      | [i] => exact Or.inl (ex_sol m gs (w ++ [gv m w ⟨.and, [i]⟩]) S (hwm_stay (rd i)) h0 hm hgs hT)
-      | i :: j :: _ =>
-        rcases ih (w ++ [gv m w ⟨.and, i :: j :: _⟩]) (insert (op false (w.getD i 0) (w.getD j 0)) S) hwm_ins (Or.inr h0) (Or.inr hm) hgs hnot' hT with hs | ⟨t, ht, S1, hS1, hl1⟩
-        · exact Or.inl ((Sol.bi (d := false) (rd i) (rd j) (al0 _ _ _) hs).mono (by cases gs <;> simp at hnot' ⊢) subset_rfl)
-        · by_cases hz : op false (w.getD i 0) (w.getD j 0) ∈ S1
-          · by_cases hab : w.getD i 0 = w.getD j 0
-            · have hsub : (S1 : Set ℕ) ⊆ S := fun x hx => (hS1 hx).elim (fun e => by subst e; rw [hab, op_self]; exact rd j) id
-              exact Or.inl (hl1.sol.mono le_rfl hsub)
-            · refine Or.inr ⟨t, ht, insert (w.getD i 0) (insert (w.getD j 0) (S1.erase (op false (w.getD i 0) (w.getD j 0)))), ?_, Live.bi hab (al0 _ _ _) (by rwa [Finset.insert_erase hz])⟩
-              intro x hx; simp at hx; rcases hx with rfl | rfl | ⟨h1, h2⟩; exact rd i; exact rd j; exact (hS1 h1).resolve_left h2
-          · exact Or.inl (hl1.sol.mono le_rfl (fun x hx => (hS1 hx).resolve_left (fun e => hz (e ▸ hx))))
-    · have hnot' : ∃ g' ∈ gs, g'.op = GateOp.not := by
-        rcases hnot with ⟨g', hg', ho⟩; simp only [List.mem_cons] at hg'; rcases hg' with rfl | hg'; simp at ho; exact ⟨g', hg', ho⟩
-      match l with
-      | [] => exact Or.inl (ex_sol m gs (w ++ [gv m w ⟨.or, []⟩]) S (hwm_stay h0) h0 hm hgs hT)
-      | [i] => exact Or.inl (ex_sol m gs (w ++ [gv m w ⟨.or, [i]⟩]) S (hwm_stay (rd i)) h0 hm hgs hT)
-      | i :: j :: _ =>
-        rcases ih (w ++ [gv m w ⟨.or, i :: j :: _⟩]) (insert (op true (w.getD i 0) (w.getD j 0)) S) hwm_ins (Or.inr h0) (Or.inr hm) hgs hnot' hT with hs | ⟨t, ht, S1, hS1, hl1⟩
-        · exact Or.inl ((Sol.bi (d := true) (rd i) (rd j) (al0 _ _ _) hs).mono (by cases gs <;> simp at hnot' ⊢) subset_rfl)
-        · by_cases hz : op true (w.getD i 0) (w.getD j 0) ∈ S1
-          · by_cases hab : w.getD i 0 = w.getD j 0
-            · have hsub : (S1 : Set ℕ) ⊆ S := fun x hx => (hS1 hx).elim (fun e => by subst e; rw [hab, op_self]; exact rd j) id
-              exact Or.inl (hl1.sol.mono le_rfl hsub)
-            · refine Or.inr ⟨t, ht, insert (w.getD i 0) (insert (w.getD j 0) (S1.erase (op true (w.getD i 0) (w.getD j 0)))), ?_, Live.bi hab (al0 _ _ _) (by rwa [Finset.insert_erase hz])⟩
-              intro x hx; simp at hx; rcases hx with rfl | rfl | ⟨h1, h2⟩; exact rd i; exact rd j; exact (hS1 h1).resolve_left h2
-          · exact Or.inl (hl1.sol.mono le_rfl (fun x hx => (hS1 hx).resolve_left (fun e => hz (e ▸ hx))))
-    · match l with
-      | [] => exact Or.inl (ex_sol m gs (w ++ [gv m w ⟨.not, []⟩]) S (hwm_stay hm) h0 hm hgs hT)
-      | i :: _ =>
-        have go := ex_sol m gs (w ++ [gv m w ⟨.not, i :: _⟩]) (insert (w.getD i 0 ^^^ m) S) hwm_ins (Or.inr h0) (Or.inr hm) hgs hT
-        obtain ⟨k, hk, t, S1, hS1, hl1⟩ := go.live
-        by_cases hz : w.getD i 0 ^^^ m ∈ S1
-        · have hsub : ((insert (w.getD i 0) (S1.erase (w.getD i 0 ^^^ m)) : Finset ℕ) : Set ℕ) ⊆ S := by
-            intro x hx; simp at hx; rcases hx with rfl | ⟨h1, h2⟩; exact rd i; exact (hS1 h1).resolve_left h2
-          have hlu : Live Z0 m T (k + 1) (t + 1) (insert (w.getD i 0) (S1.erase (w.getD i 0 ^^^ m))) := Live.un (by rwa [Finset.insert_erase hz])
-          by_cases hkeq : k = gs.length
-          · subst hkeq; exact Or.inr ⟨t + 1, by omega, _, hsub, hlu⟩
-          · exact Or.inl (hlu.sol.mono (by simp; omega) hsub)
-        · exact Or.inl (hl1.sol.mono (by simp; omega) (fun x hx => (hS1 hx).resolve_left (fun e => hz (e ▸ hx))))
+lemma buildMono {m T k t : ℕ} {S : Set ℕ} (h : Steps m T k t S) :
+    t = 0 → ∀ w : List ℕ, (∀ x ∈ S, x ∈ w) →
+      ∃ gs : List Gate, ∃ o : ℕ, Monotone2 ⟨gs, o⟩ ∧ gs.length ≤ k ∧
+        (ex m gs w).getD o 0 = T := by
+  induction h with
+  | done hT =>
+    intro _ w hw
+    obtain ⟨i, hi⟩ := indexOfMem (hw T hT)
+    exact ⟨[], i, by simp [Monotone2], le_rfl, hi⟩
+  | un =>
+    intro h
+    omega
+  | @bi q u S d a b ha hb _ ih =>
+    intro hu w hw
+    obtain ⟨i, hi⟩ := indexOfMem (hw a ha)
+    obtain ⟨j, hj⟩ := indexOfMem (hw b hb)
+    let g : Gate := ⟨if d then .or else .and, [i, j]⟩
+    have hg : gv m w g = op d a b := by
+      simp only [List.getD_eq_getElem?_getD] at hi hj
+      cases d <;> simp [gv, g, op, hi, hj]
+    obtain ⟨gs, o, hmono, hsize, heval⟩ := ih hu (w ++ [gv m w g]) (by
+      intro x hx
+      rcases hx with hx | hx
+      · exact List.mem_append_right _ (by simp [hx, hg])
+      · exact List.mem_append_left _ (hw x hx))
+    refine ⟨g :: gs, o, ?_, by simp; omega, heval⟩
+    intro g' hg'
+    rcases List.mem_cons.mp hg' with rfl | hg'
+    · cases d <;> simp [g]
+    · exact hmono g' hg'
 
-theorem bridge_not (gates : List Gate) (o : ℕ) (hD : FanInTwo ⟨gates, o⟩) (hnot : ∃ g ∈ gates, g.op = GateOp.not)
-    (hf : ∀ y : Fin 6 → Bool, Circuit.eval ⟨gates, o⟩ (List.ofFn y) = f y) :
-    Sol Z0 (mz 0) (tz 0) (gates.length - 1) (C (mz 0) (WZ [] 0)) ∨
-    ∃ t, 1 ≤ t ∧ ∃ S0 : Finset ℕ, (S0 : Set ℕ) ⊆ C (mz 0) (WZ [] 0) ∧ Live Z0 (mz 0) (tz 0) gates.length t S0 := by
-  let row : ℕ → Fin 6 → Bool := fun k v => (rawP.getD v.val 0).testBit k
-  let init : List ℕ := rawP.map (· &&& mz 0)
-  have hinit_sub : ∀ x ∈ init, x &&& mz 0 = x := by intro x hx; simp only [init, List.mem_map] at hx; obtain ⟨w, _, rfl⟩ := hx; rw [Nat.and_assoc, Nat.and_self]
-  have hinit_mem : ∀ x ∈ init, x ∈ C (mz 0) (WZ [] 0) := by intro x hx; simp only [init, List.mem_map] at hx; obtain ⟨w, hw, rfl⟩ := hx; exact Or.inl ⟨w, by simp [rawL, hw], rfl⟩
-  have hinit_bits : ∀ k, (mz 0).testBit k = true → init.map (fun x => x.testBit k) = List.ofFn (row k) := by intro k hk; simp only [init, List.map_map, Function.comp_def, Nat.testBit_and, hk, Bool.and_true]; rw [row_list]
-  have hout : (ex (mz 0) gates init).getD o 0 = tz 0 := by
-    rw [← EF_ok]
-    have hsub : ∀ x ∈ ex (mz 0) gates init, x &&& mz 0 = x := ex_sub (mz 0) hinit_sub
-    have hsub' := getD_mem (S := {x | x &&& mz 0 = x}) hsub (by simp) o
-    apply Nat.eq_of_testBit_eq; intro k
-    have e1 := congrArg (fun x => x.testBit k) hsub'
-    simp only [Nat.testBit_and] at e1; rw [← e1, Nat.testBit_and]
-    cases hk : (mz 0).testBit k with
-    | false => simp
-    | true =>
-      simp only [Bool.and_true]; rw [← getD_map, ex_bit (mz 0) hk gates init hD, hinit_bits k hk]
-      have h := hf (row k)
-      change (gates.foldl (fun w g => w ++ [g.op.eval (g.inputs.map fun i => w.getD i false)]) (List.ofFn (row k))).getD o false = f (row k) at h
-      rw [h]; exact (f_bit k).symm
-  exact ex_sol_not (mz 0) gates init (C (mz 0) (WZ [] 0)) hinit_mem (Or.inr (Set.mem_insert _ _)) (Or.inr (Set.mem_insert_of_mem _ rfl)) hD hnot ⟨o, hout⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma truthRows : ∀ b : Fin 64, (mz 0).testBit b.val = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma rowsCover : ∀ x : Fin 6 → Bool, ∃ b : Fin 64,
+    (fun v : Fin 6 => (rawP.getD v.val 0).testBit b.val) = x := by decide +kernel
+
+lemma monoFromSteps {k : ℕ} {S : Finset ℕ}
+    (hS : (S : Set ℕ) ⊆ WZ [] 0) (h : Steps (mz 0) (tz 0) k 0 (S : Set ℕ)) :
+    ∃ D : Circuit, Monotone2 D ∧ D.size ≤ k ∧
+      ∀ x : Fin 6 → Bool, D.eval (List.ofFn x) = f x := by
+  let w := rawP.map (· &&& mz 0)
+  obtain ⟨gs, o, hmono, hk, hvalue⟩ := buildMono h rfl w (by
+    intro a ha
+    obtain ⟨p, hp, rfl⟩ := hS ha
+    exact List.mem_map_of_mem (f := (· &&& mz 0)) (by simpa [rawL] using hp))
+  refine ⟨⟨gs, o⟩, hmono, hk, fun x => ?_⟩
+  obtain ⟨b, rfl⟩ := rowsCover x
+  have hb := truthRows b
+  have hfan : FanInTwo ⟨gs, o⟩ := fun g hg => by
+    obtain ⟨hop, hlen⟩ := hmono g hg
+    exact ⟨hop.elim Or.inl (fun h => Or.inr (Or.inl h)), hlen⟩
+  have hw : w.map (fun p => p.testBit b.val) =
+      List.ofFn (fun v : Fin 6 => (rawP.getD v.val 0).testBit b.val) := by
+    simp only [w, List.map_map, Function.comp_def, Nat.testBit_and, hb, Bool.and_true]
+    exact (row_list _).symm
+  have hv := congrArg (fun p : ℕ => p.testBit b.val) hvalue
+  change ((ex (mz 0) gs w).getD o 0).testBit b.val = (tz 0).testBit b.val at hv
+  rw [← getD_map, ex_bit _ hb gs w hfan, hw, ← EF_ok, Nat.testBit_and, hb, Bool.and_true, f_bit] at hv
+  exact hv
 
 section sixin
 open PEqualNP.CircuitLowerBounds PEqualNP.MetaComplexity
@@ -7809,39 +7715,25 @@ theorem witness_eval : ∀ x : Fin 6 → Bool, witness.eval (List.ofFn x) = targ
 
 theorem solve (s : ℕ) (h : HasCircuitSize 6 target s) :
     ∃ D : Circuit, Monotone2 D ∧ D.size ≤ s ∧ ∀ x : Fin 6 → Bool, D.eval (List.ofFn x) = target x := by
-  obtain ⟨⟨gates, o⟩, fits, size, computes⟩ := h
-  have hsz : Circuit.size ⟨gates, o⟩ = gates.length := rfl
-  have hws : witness.size = 14 := rfl
-  have hf : ∀ y : Fin 6 → Bool, Circuit.eval ⟨gates, o⟩ (List.ofFn y) = f y := fun y => (computes y).trans (f_target y).symm
-  by_cases hnot : ∃ g ∈ gates, g.op = GateOp.not
-  · have hge : 14 ≤ gates.length := by
-      by_contra hlt
-      by_cases hlt2 : gates.length < 13
-      · exact iroot gates.length hlt2 (bridge ⟨gates, o⟩ fits hf)
-      · have heq : gates.length = 13 := by omega
-        rcases bridge_not gates o fits hnot hf with hsol | ⟨t, ht1, S0, hS0, hl0⟩
-        · exact iroot (gates.length - 1) (by omega) hsol
-        · rw [heq] at hl0; exact iroot_pos ht1 hS0 hl0
-    exact ⟨witness, witness_mono, by omega, witness_eval⟩
-  · refine ⟨⟨gates, o⟩, fun g hg => ?_, size, computes⟩
-    obtain ⟨ho, hl⟩ := fits g hg
-    change g.op = GateOp.and ∨ g.op = GateOp.or ∨ g.op = GateOp.not at ho
-    have hmono : g.op = GateOp.and ∨ g.op = GateOp.or := by
-      rcases ho with h | h | h
-      · exact Or.inl h
-      · exact Or.inr h
-      · exact (hnot ⟨g, hg, h⟩).elim
-    exact ⟨hmono, hl⟩
-
+  by_cases hbig : 14 ≤ s
+  · exact ⟨witness, witness_mono, hbig, witness_eval⟩
+  obtain ⟨D, hfan, hsize, heval⟩ := h
+  have hf : ∀ x : Fin 6 → Bool, D.eval (List.ofFn x) = f x :=
+    fun x => (heval x).trans (f_target x).symm
+  obtain ⟨k, hk, t, S, sw, hl, lower⟩ :=
+    minimumInputLive (Z := 0) (by decide +kernel) (by decide +kernel) (bridge D hfan hf)
+  have hks : k ≤ s := hk.trans hsize
+  by_cases ht : t = 0
+  · subst t
+    obtain ⟨E, hm, hs, he⟩ := monoFromSteps sw hl.steps
+    exact ⟨E, hm, hs.trans hks, fun x => (he x).trans (f_target x)⟩
+  · exact (rejectLive (by omega) (by omega) sw hl lower).elim
 end sixin
-end PEqualNP.Outside.L_meta_90793
-
-namespace PEqualNP.Outside.L_meta_90793_aux.Src
 
 theorem sourceResult : (∀ s : ℕ, PEqualNP.MetaComplexity.HasCircuitSize 6 (fun x : Fin 6 → Bool => Nat.testBit (4276677320 * 2 ^ 32 + 4173899776) (∑ i : Fin 6, if x i then 2 ^ (i : ℕ) else 0)) s → ∃ C : PEqualNP.CircuitLowerBounds.Circuit, PEqualNP.MetaComplexity.Monotone2 C ∧ C.size ≤ s ∧ ∀ x : Fin 6 → Bool, C.eval (List.ofFn x) = Nat.testBit (4276677320 * 2 ^ 32 + 4173899776) (∑ i : Fin 6, if x i then 2 ^ (i : ℕ) else 0)) := by
   exact PEqualNP.Outside.L_meta_90793.solve
 
-end PEqualNP.Outside.L_meta_90793_aux.Src
+end PEqualNP.Outside.L_meta_90793
 
 set_option maxRecDepth 100000 in
 theorem PEqualNP.Outside.L_meta_90793 : ∀ s : ℕ, PEqualNP.MetaComplexity.HasCircuitSize 6 (fun x : Fin 6 → Bool => Nat.testBit (4276809440 * 2 ^ 32 + 4209557632) (∑ i : Fin 6, if x i then 2 ^ (i : ℕ) else 0)) s → ∃ C : PEqualNP.CircuitLowerBounds.Circuit, PEqualNP.MetaComplexity.Monotone2 C ∧ C.size ≤ s ∧ ∀ x : Fin 6 → Bool, C.eval (List.ofFn x) = Nat.testBit (4276809440 * 2 ^ 32 + 4209557632) (∑ i : Fin 6, if x i then 2 ^ (i : ℕ) else 0) :=
@@ -7850,4 +7742,4 @@ theorem PEqualNP.Outside.L_meta_90793 : ∀ s : ℕ, PEqualNP.MetaComplexity.Has
     (fun x : Fin 6 → Bool => Nat.testBit (4276677320 * 2 ^ 32 + 4173899776) (∑ i : Fin 6, if x i then 2 ^ (i : ℕ) else 0))
     (fun x : Fin 6 → Bool => Nat.testBit (4276809440 * 2 ^ 32 + 4209557632) (∑ i : Fin 6, if x i then 2 ^ (i : ℕ) else 0))
     (by decide +kernel) ⟨fun _ => true, by decide +kernel⟩ ⟨fun _ => true, by decide +kernel⟩
-    PEqualNP.Outside.L_meta_90793_aux.Src.sourceResult
+    PEqualNP.Outside.L_meta_90793.sourceResult
